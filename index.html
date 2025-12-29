@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Village Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --primary: #0F7A5D;
+        --accent: #F6A623;
+        --neutral: #FAFBFC;
+        --safe-top: env(safe-area-inset-top);
+        --safe-bottom: env(safe-area-inset-bottom);
+      }
+      body {
+        font-family: 'Roboto', sans-serif;
+        background-color: var(--neutral);
+        -webkit-tap-highlight-color: transparent;
+        overflow-x: hidden;
+        user-select: none;
+      }
+      h1, h2, h3, h4 {
+        font-family: 'Poppins', sans-serif;
+      }
+      /* Safe Area Padding for Mobile Notches */
+      .safe-pt { padding-top: calc(1rem + var(--safe-top)); }
+      .safe-pb { padding-bottom: calc(1rem + var(--safe-bottom)); }
+      .safe-mb { margin-bottom: var(--safe-bottom); }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar { width: 0px; background: transparent; }
+      
+      input, textarea, select {
+        color: black !important;
+        font-size: 16px !important; /* Prevents iOS zoom on focus */
+      }
+
+      @keyframes marquee {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      .animate-marquee {
+        animation: marquee 20s linear infinite;
+      }
+    </style>
+    <script>
+      window.process = { env: { API_KEY: "" } };
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0F7A5D',
+              accent: '#F6A623',
+              neutral: '#FAFBFC',
+              danger: '#E53E3E'
+            },
+            borderRadius: {
+              '4xl': '2rem',
+              '5xl': '3rem',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "zustand": "https://esm.sh/zustand@^5.0.9",
+    "zustand/": "https://esm.sh/zustand@^5.0.9/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "@capacitor/cli": "https://esm.sh/@capacitor/cli@^8.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
